@@ -1,0 +1,21 @@
+{
+  "info": { "name": "Recipe Box API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "base", "value": "http://localhost:3000" }],
+  "item": [
+    { "name": "GET all recipes", "request": { "method": "GET", "url": "{{base}}/api/recipes" } },
+    { "name": "GET filter by cuisine", "request": { "method": "GET", "url": "{{base}}/api/recipes?cuisine=Italian" } },
+    { "name": "GET one recipe", "request": { "method": "GET", "url": "{{base}}/api/recipes/a1f3c2d4-1b2e-4c5a-9f10-1a2b3c4d5e01" } },
+    { "name": "POST valid recipe (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/api/recipes",
+      "body": { "mode": "raw", "raw": "{\n  \"name\": \"Lagman\",\n  \"cuisine\": \"Uzbek\",\n  \"cookTimeMin\": 70,\n  \"ingredients\": [\"noodles\", \"beef\", \"bell pepper\", \"garlic\"],\n  \"isVegetarian\": false\n}" } } },
+    { "name": "POST invalid JSON (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/api/recipes",
+      "body": { "mode": "raw", "raw": "{ \"name\": \"Lagman\", " } } },
+    { "name": "POST missing field (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/api/recipes",
+      "body": { "mode": "raw", "raw": "{\n  \"name\": \"Lagman\",\n  \"cookTimeMin\": 70,\n  \"ingredients\": [\"noodles\"],\n  \"isVegetarian\": false\n}" } } },
+    { "name": "POST wrong values (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/api/recipes",
+      "body": { "mode": "raw", "raw": "{\n  \"name\": \"Lagman\",\n  \"cuisine\": \"Uzbek\",\n  \"cookTimeMin\": -10,\n  \"ingredients\": [],\n  \"isVegetarian\": \"yes\"\n}" } } },
+    { "name": "GET unknown id (404)", "request": { "method": "GET", "url": "{{base}}/api/recipes/42" } },
+    { "name": "DELETE wrong method (405)", "request": { "method": "DELETE", "url": "{{base}}/api/recipes" } },
+    { "name": "GET unknown API path (404)", "request": { "method": "GET", "url": "{{base}}/api/users" } },
+    { "name": "GET unknown page (404 HTML)", "request": { "method": "GET", "url": "{{base}}/about" } }
+  ]
+}
